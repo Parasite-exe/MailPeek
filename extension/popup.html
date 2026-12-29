@@ -1,0 +1,64 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>MailPeek</title>
+<link rel="stylesheet" href="popup.css">
+<header>
+  <img src="icons/48.png" alt="">
+  <div class="title"><b>MailPeek</b><span id="status"></span></div>
+  <button id="refresh" class="icon" title="Check now">⟳</button>
+  <button id="gear" class="icon" title="Settings">⚙</button>
+</header>
+<nav id="bar">
+  <button data-tab="all" class="tab on">All</button>
+  <button data-tab="otp" class="tab">Codes</button>
+  <input id="search" type="search" placeholder="Search">
+  <button id="clear" title="Clear the whole list">Clear all</button>
+</nav>
+<main id="list"></main>
+<section id="settings" hidden>
+  <div class="group">
+    <h3>Accounts</h3>
+    <div id="accounts"></div>
+    <button id="add" class="primary wide">+ Add Gmail account</button>
+  </div>
+  <div class="group">
+    <h3>Which mail to show</h3>
+    <div class="chips">
+      <label><input type="checkbox" data-key="catPrimary">Primary</label>
+      <label><input type="checkbox" data-key="catSocial">Social</label>
+      <label><input type="checkbox" data-key="catPromotions">Promotions</label>
+      <label><input type="checkbox" data-key="catUpdates">Updates</label>
+      <label><input type="checkbox" data-key="catSpam">Spam</label>
+      <label><input type="checkbox" data-key="allInbox">Whole inbox</label>
+    </div>
+  </div>
+  <div class="group">
+    <h3>Alerts</h3>
+    <label>Desktop notifications <input type="checkbox" data-key="notify"></label>
+    <label>Open MailPeek
+      <select data-key="openOn"><option value="all">For every new email</option><option value="otp">For OTPs only</option><option value="off">Never</option></select>
+    </label>
+    <label>Hide OTP until I tap the eye <input type="checkbox" data-key="hideOtp"></label>
+    <label>Open MailPeek when Chrome starts <input type="checkbox" data-key="openOnStart"></label>
+    <label>Sound <input type="checkbox" data-key="sound"></label>
+    <label>Hide content in notifications <input type="checkbox" data-key="hideContent"></label>
+    <label>Quiet hours (OTPs show silently) <input type="checkbox" data-key="quiet"></label>
+    <label>Quiet time <span><input type="time" data-key="quietFrom"> – <input type="time" data-key="quietTo"></span></label>
+    <label class="stack">Muted senders (address or domain, comma separated)
+      <input type="text" data-key="muted" placeholder="news@shop.com, @promo.com">
+    </label>
+  </div>
+  <div class="group">
+    <h3>Mail and codes</h3>
+    <label>Check for mail every
+      <select data-key="interval"><option value="1">1 sec</option><option value="2">2 sec</option><option value="3">3 sec</option><option value="5">5 sec</option><option value="15">15 sec</option></select>
+    </label>
+    <label>Copy OTP automatically <input type="checkbox" data-key="autoCopy"></label>
+    <label>Keep mails in this list for
+      <select data-key="keepMinutes"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="30">30 minutes</option><option value="0">Forever</option></select>
+    </label>
+    <label>Dark email view <input type="checkbox" data-key="darkMail"></label>
+    <label>Load images in emails <input type="checkbox" data-key="images"></label>
+  </div>
+</section>
+<script src="popup.js" type="module"></script>
